@@ -1,0 +1,100 @@
+[gd_scene load_steps=8 format=3 uid="uid://cbeytgsml6lr"]
+
+[ext_resource type="Script" path="res://opciones.gd" id="1_aw4jc"]
+[ext_resource type="Texture2D" uid="uid://2npdbfwkun45" path="res://TILES(fotos png)/SEVILLA RESISTE PORTADA .png" id="2_vpm5y"]
+[ext_resource type="AudioStream" uid="uid://qrlahd5tcusc" path="res://Musica y Sonido/Musica/Pixelmax .mp3" id="3_ayg3k"]
+
+[sub_resource type="SystemFont" id="SystemFont_px0y5"]
+font_names = PackedStringArray("Graffiti_skin")
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_u2v04"]
+font_names = PackedStringArray("Graffiti_skin")
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_fkdak"]
+font_names = PackedStringArray("Graffiti_skin")
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_gfq1x"]
+font_names = PackedStringArray("Graffiti_skin")
+multichannel_signed_distance_field = true
+
+[node name="opciones" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_right = 38.0
+offset_bottom = 40.0
+script = ExtResource("1_aw4jc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -471.0
+offset_top = -249.0
+offset_right = 1543.0
+offset_bottom = 871.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 252.0
+offset_right = 860.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vpm5y")
+expand_mode = 1
+
+[node name="Ingresa tu Nombre" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 14.7
+anchor_top = 9.194
+anchor_right = 14.7
+anchor_bottom = 9.194
+offset_left = -113.0
+offset_top = -120.76
+offset_right = 107.0
+offset_bottom = 6.23999
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DIFICULTAD" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_px0y5")
+text = "DIFICULTAD"
+
+[node name="VOLUMEN" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_u2v04")
+text = "VOLUMEN"
+
+[node name="RANKING" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_fkdak")
+text = "RANKING"
+
+[node name="VOLVER" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_gfq1x")
+text = "VOLVER"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Ingresa tu Nombre"]
+stream = ExtResource("3_ayg3k")
+pitch_scale = 0.9
+autoplay = true
+
+[connection signal="pressed" from="Ingresa tu Nombre/DIFICULTAD" to="." method="_on_comenzar_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/VOLUMEN" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/RANKING" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/VOLVER" to="." method="_on_volver_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/VOLVER" to="." method="_on_salir_pressed"]

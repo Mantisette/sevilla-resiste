@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3 uid="uid://bixw78dchx6h5"]
+
+[ext_resource type="Script" path="res://playerblue.gd" id="1_kk3as"]
+[ext_resource type="Texture2D" uid="uid://dgo7kf8aol5jw" path="res://Sprite/blue.png" id="2_srgpc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ek1mn"]
+size = Vector2(24, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqrnu"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(3, 0, 42, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bynof"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(45, 0, 42, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8jfg"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(3, 8, 42, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnhx0"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(45, 8, 42, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ujs4"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(2, 95, 42, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2xop"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(44, 95, 42, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0p5l"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(2, 52, 42, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pywrw"]
+atlas = ExtResource("2_srgpc")
+region = Rect2(44, 52, 42, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_akw0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqrnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bynof")
+}],
+"loop": true,
+"name": &"ABAJO",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8jfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnhx0")
+}],
+"loop": true,
+"name": &"ARRIBA",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ujs4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2xop")
+}],
+"loop": true,
+"name": &"DERECHA",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0p5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pywrw")
+}],
+"loop": true,
+"name": &"IZQUIERDA",
+"speed": 5.0
+}]
+
+[node name="Playerblue" type="CharacterBody2D"]
+script = ExtResource("1_kk3as")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_ek1mn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_akw0g")
+animation = &"ABAJO"

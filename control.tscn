@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3 uid="uid://d0e4s66jj3yq6"]
+
+[ext_resource type="Script" path="res://Menu principal.gd" id="1_fwr2j"]
+[ext_resource type="Texture2D" uid="uid://2npdbfwkun45" path="res://TILES(fotos png)/SEVILLA RESISTE PORTADA .png" id="2_hkt8a"]
+
+[sub_resource type="SystemFont" id="SystemFont_86utb"]
+font_names = PackedStringArray("Graffiti_pixel")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_gg4vd"]
+font_names = PackedStringArray("Graffiti_skin")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_1pk6m"]
+font_names = PackedStringArray("Graffiti_skin")
+font_italic = true
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_tu4rw"]
+font_names = PackedStringArray("Graffiti_skin")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[sub_resource type="SystemFont" id="SystemFont_3mrmd"]
+font_names = PackedStringArray("Graffiti_skin")
+subpixel_positioning = 0
+multichannel_signed_distance_field = true
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fwr2j")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.425732, 0.445183, 0.471566, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 252.0
+offset_right = 860.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_hkt8a")
+expand_mode = 1
+
+[node name="Ingresa tu Nombre" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 14.7
+anchor_top = 9.194
+anchor_right = 14.7
+anchor_bottom = 9.194
+offset_left = -237.0
+offset_top = -118.76
+offset_right = 242.0
+offset_bottom = 86.2404
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Ingresa tu Nombre" type="Label" parent="Ingresa tu Nombre"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = -1
+theme_override_constants/shadow_offset_y = 9
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_86utb")
+theme_override_font_sizes/font_size = 40
+text = "Ingresa tu Nombre"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="LineEditName" type="LineEdit" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_gg4vd")
+text = "NOMBRE DEL JUGADOR"
+
+[node name="JUGAR" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_1pk6m")
+theme_override_font_sizes/font_size = 0
+text = "JUGAR"
+
+[node name="OPCIONES" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_tu4rw")
+text = "OPCIONES"
+
+[node name="SALIR" type="Button" parent="Ingresa tu Nombre"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_3mrmd")
+text = "SALIR"
+
+[connection signal="pressed" from="Ingresa tu Nombre/JUGAR" to="." method="_on_comenzar_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/OPCIONES" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="Ingresa tu Nombre/SALIR" to="." method="_on_salir_pressed"]

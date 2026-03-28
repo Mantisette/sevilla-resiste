@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbws60evqq8ch"]
+
+[ext_resource type="Texture2D" uid="uid://bmw06xl1jlgnv" path="res://icon.svg" id="1_eayj2"]
+[ext_resource type="Script" path="res://TILES(fotos png)/INVINTARIO/inventario.gd" id="2_i1ulx"]
+
+[node name="inventario" type="Sprite2D"]
+self_modulate = Color(1, 1, 1, 0.529412)
+position = Vector2(425, 394)
+texture = ExtResource("1_eayj2")
+script = ExtResource("2_i1ulx")

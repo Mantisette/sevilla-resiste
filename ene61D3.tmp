@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://ciu1w3yhbx6gy"]
+
+[ext_resource type="Script" path="res://Enemigo.gd" id="1_0qs77"]
+[ext_resource type="Texture2D" uid="uid://da11r6k34yxj" path="res://TILES(fotos png)/SEVILLA RESISTE2.png" id="2_vjmsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tiot4"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(44, 200, 36, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hcgt"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(105, 200, 36, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm1gp"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(168, 200, 36, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbyyo"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(234, 200, 36, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tm1wo"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(292, 200, 36, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_msb7k"]
+atlas = ExtResource("2_vjmsl")
+region = Rect2(354, 200, 36, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtnr7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tiot4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hcgt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jm1gp")
+}],
+"loop": true,
+"name": &"1DE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbyyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tm1wo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_msb7k")
+}],
+"loop": true,
+"name": &"1IZ",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qump0"]
+
+[node name="Enemigo" type="Node2D"]
+script = ExtResource("1_0qs77")
+speed = null
+health = null
+defense = null
+attack_power = null
+
+[node name="ENE 1" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ENE 1"]
+sprite_frames = SubResource("SpriteFrames_mtnr7")
+animation = &"1IZ"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ENE 1"]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_qump0")
